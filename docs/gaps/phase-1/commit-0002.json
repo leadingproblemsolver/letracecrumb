@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "phase": "phase-1",
+    "commit": "commit-0002",
+    "source_plan": "tracecrumb-gap-build-plan.json",
+    "scope": "Sprint 0 schema + fingerprint foundations",
+    "created_at": "2026-05-31"
+  },
+  "security_scan": {
+    "type": "pattern-based secrets sweep",
+    "patterns": [
+      "AWS keys",
+      "Slack tokens",
+      "GitHub tokens",
+      "Private key blocks",
+      "Google API keys",
+      "Stripe keys",
+      "DB connection URLs",
+      "Supabase key envs"
+    ],
+    "results": "clean",
+    "matches": 0
+  },
+  "progress": {
+    "schema": {
+      "status": "implemented",
+      "artifact": "db/migrations/0005_phase1_gate.sql",
+      "covers": [
+        "CB-1 suggestions_shown + reasoning_note",
+        "CB-2 rollback_count + last_seen_at + outcome enums",
+        "CB-4 symptom_fingerprint_tokens + GIN indexes",
+        "CB-5 recommendations table + RLS",
+        "HP-6 artifact evidence fields",
+        "MP-1 severity"
+      ]
+    },
+    "fingerprint": {
+      "status": "implemented",
+      "artifact": "src/lib/fingerprint.js",
+      "covers": [
+        "CB-3 canonicalizeService",
+        "CB-4 computeSymptomFingerprint + computeJaccard",
+        "HP-4 computeDivergenceType",
+        "Backward-compat fingerprintSymptom alias"
+      ]
+    }
+  },
+  "open_gaps": [
+    "CB-1 AddEventForm + SuggestionsBox wiring",
+    "CB-2 ResolveControls reinforcement routing",
+    "CB-6 suggestion gating",
+    "HP-1 topSuggestion from SuggestionsBox",
+    "HP-2 confidence scoring + badges",
+    "HP-3 reasoning_note UI",
+    "HP-5 SimilarIncidents component",
+    "HP-6 artifact population + IncidentReport inline editor",
+    "MP-2 explicit empty state",
+    "MP-3 TeamMemoryView",
+    "MP-4 PostmortemDraftCompiler"
+  ]
+}
