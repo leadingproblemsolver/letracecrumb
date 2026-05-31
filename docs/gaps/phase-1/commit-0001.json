@@ -97,8 +97,11 @@
       "title": "topSuggestion hardcoded to heuristic",
       "evidence": {
         "search_terms": ["topSuggestion"],
-        "results": "unverified",
-        "files_checked": ["src/pages/IncidentDetail.jsx"]
+        "results": 1,
+        "files_checked": ["src/pages/IncidentDetail.jsx"],
+        "details": [
+          "const topSuggestion = getSuggestions(incident.symptom)[0] (IncidentDetail.jsx:81)"
+        ]
       },
       "required_changes": [
         "Derive topSuggestion from SuggestionsBox callback"
@@ -108,9 +111,12 @@
       "id": "HP-2",
       "title": "No confidence scoring (Laplace + recency)",
       "evidence": {
-        "search_terms": ["confidence"],
-        "results": "unverified",
-        "files_checked": ["src/components/SuggestionsBox.jsx"]
+        "search_terms": ["confidence", "success_count", "overlapScore"],
+        "results": 1,
+        "files_checked": ["src/components/SuggestionsBox.jsx"],
+        "details": [
+          "Ranking uses overlapScore + success_count only; no confidence field computed or rendered (SuggestionsBox.jsx:7-16)."
+        ]
       },
       "required_changes": [
         "computeConfidence() with Laplace + recency weighting",
@@ -184,9 +190,12 @@
       "id": "MP-2",
       "title": "SuggestionsBox missing explicit empty state",
       "evidence": {
-        "search_terms": ["No history"],
-        "results": "unverified",
-        "files_checked": ["src/components/SuggestionsBox.jsx"]
+        "search_terms": ["No history", "General heuristics"],
+        "results": 1,
+        "files_checked": ["src/components/SuggestionsBox.jsx"],
+        "details": [
+          "Component falls back to getSuggestions(symptom) silently; no explicit empty-state message (SuggestionsBox.jsx:15-24)."
+        ]
       },
       "required_changes": [
         "Render explicit empty-state message before heuristic fallback"
@@ -209,8 +218,8 @@
       "title": "PostmortemDraftCompiler missing",
       "evidence": {
         "search_terms": ["postmortem"],
-        "results": "unverified",
-        "files_checked": ["src/lib", "src/pages/IncidentReport.jsx"]
+        "results": 0,
+        "files_checked": ["src/lib", "src/pages"]
       },
       "required_changes": [
         "Create postmortem compiler module and IncidentReport integration"
