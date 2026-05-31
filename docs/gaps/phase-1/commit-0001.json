@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "phase": "phase-1",
+    "commit": "commit-0001",
+    "source_plan": "tracecrumb-gap-build-plan.json",
+    "scope": "gaps between Phase 1 prompt requirements and current repo state",
+    "created_at": "2026-05-31"
+  },
+  "summary": {
+    "status": "initial-baseline",
+    "notes": "No Phase 1 gap remediation detected in codebase; all blockers remain open."
+  },
+  "gaps": [
+    {
+      "id": "CB-1",
+      "title": "suggestions_shown JSONB missing from schema and event logger",
+      "evidence": {
+        "search_terms": ["suggestions_shown"],
+        "results": 0,
+        "files_checked": ["db/schema.sql", "src/components", "src/pages"]
+      },
+      "required_changes": [
+        "incident_events.suggestions_shown JSONB + reasoning_note TEXT",
+        "AddEventForm payload captures full suggestions_shown array",
+        "SuggestionsBox exposes full array via callback"
+      ]
+    },
+    {
+      "id": "CB-2",
+      "title": "rollback_count missing — rolled_back corrupts failure_count",
+      "evidence": {
+        "search_terms": ["rollback_count"],
+        "results": 0,
+        "files_checked": ["db/schema.sql", "src/components/ResolveControls.jsx", "src/lib/artifact.js"]
+      },
+      "required_changes": [
+        "patterns.rollback_count + last_seen_at",
+        "outcome enum includes resolved/mitigated/rolled_back/escalated",
+        "ResolveControls applies reinforcement routing"
+      ]
+    },
+    {
+      "id": "CB-3",
+      "title": "No shared canonicalizeService()",
+      "evidence": {
+        "search_terms": ["canonicalizeService"],
+        "results": 0,
+        "files_checked": ["src/lib/fingerprint.js", "src/pages/NewIncident.jsx", "src/components/ResolveControls.jsx"]
+      },
+      "required_changes": [
+        "Add canonicalizeService(raw) in fingerprint.js",
+        "Use canonicalizeService on incident creation and pattern lookup"
+      ]
+    },
+    {
+      "id": "CB-4",
+      "title": "Fingerprinting algorithm incomplete (determinism + Jaccard spec)",
+      "evidence": {
+        "search_terms": ["computeJaccard"],
+        "results": 0,
+        "files_checked": ["src/lib/fingerprint.js", "db/schema.sql"]
+      },
+      "required_changes": [
+        "computeSymptomFingerprint returns sorted string[] tokens",
+        "computeJaccard named export",
+        "symptom_fingerprint_tokens JSONB on incidents/patterns"
+      ]
+    },
+    {
+      "id": "CB-5",
+      "title": "Source labels not machine-readable; recommendations table missing",
+      "evidence": {
+        "search_terms": ["recommendations", "FROM_HISTORY", "HEURISTIC"],
+        "results": 0,
+        "files_checked": ["db/schema.sql", "src/components/SuggestionsBox.jsx"]
+      },
+      "required_changes": [
+        "Create recommendations table + RLS policy",
+        "Persist source enum for each suggestion"
+      ]
+    },
+    {
+      "id": "CB-6",
+      "title": "Action input not gated by suggestion panel render",
+      "evidence": {
+        "search_terms": ["suggestionsReady", "onReady"],
+        "results": 0,
+        "files_checked": ["src/pages/IncidentDetail.jsx", "src/components/AddEventForm.jsx"]
+      },
+      "required_changes": [
+        "IncidentDetail manages suggestionsReady state",
+        "AddEventForm disabled until SuggestionsBox renders"
+      ]
+    },
+    {
+      "id": "HP-1",
+      "title": "topSuggestion hardcoded to heuristic",
+      "evidence": {
+        "search_terms": ["topSuggestion"],
+        "results": "unverified",
+        "files_checked": ["src/pages/IncidentDetail.jsx"]
+      },
+      "required_changes": [
+        "Derive topSuggestion from SuggestionsBox callback"
+      ]
+    },
+    {
+      "id": "HP-2",
+      "title": "No confidence scoring (Laplace + recency)",
+      "evidence": {
+        "search_terms": ["confidence"],
+        "results": "unverified",
+        "files_checked": ["src/components/SuggestionsBox.jsx"]
+      },
+      "required_changes": [
+        "computeConfidence() with Laplace + recency weighting",
+        "Render confidence badges and store values"
+      ]
+    },
+    {
+      "id": "HP-3",
+      "title": "reasoning_note not prompted in UI",
+      "evidence": {
+        "search_terms": ["reasoning_note"],
+        "results": 0,
+        "files_checked": ["src/components/AddEventForm.jsx", "db/schema.sql"]
+      },
+      "required_changes": [
+        "Add reasoning_note column and optional textarea"
+      ]
+    },
+    {
+      "id": "HP-4",
+      "title": "DivergenceTracker lacks divergence_type enum",
+      "evidence": {
+        "search_terms": ["divergence_type"],
+        "results": 0,
+        "files_checked": ["src/components/DivergenceSignal.jsx", "src/lib/artifact.js"]
+      },
+      "required_changes": [
+        "computeDivergenceType helper",
+        "Store divergence_type + per_step_divergence"
+      ]
+    },
+    {
+      "id": "HP-5",
+      "title": "SimilarityRetrieval missing entirely",
+      "evidence": {
+        "search_terms": ["SimilarIncidents"],
+        "results": 0,
+        "files_checked": ["src/components", "src/pages/IncidentDetail.jsx"]
+      },
+      "required_changes": [
+        "Create SimilarIncidents component",
+        "Integrate into IncidentDetail"
+      ]
+    },
+    {
+      "id": "HP-6",
+      "title": "Artifact missing Phase 1 evidence fields",
+      "evidence": {
+        "search_terms": ["suggestions_shown_all", "root_cause_status"],
+        "results": 0,
+        "files_checked": ["db/schema.sql", "src/lib/artifact.js", "src/pages/IncidentReport.jsx"]
+      },
+      "required_changes": [
+        "Add suggestions_shown_all/divergence_type/per_step_divergence/root_cause_status",
+        "Inline root cause editor when pending"
+      ]
+    },
+    {
+      "id": "MP-1",
+      "title": "Severity (P1-P4) missing",
+      "evidence": {
+        "search_terms": ["severity"],
+        "results": 0,
+        "files_checked": ["db/schema.sql", "src/pages/NewIncident.jsx", "src/pages/IncidentDetail.jsx", "src/pages/Home.jsx"]
+      },
+      "required_changes": [
+        "Add severity column + selector + badges"
+      ]
+    },
+    {
+      "id": "MP-2",
+      "title": "SuggestionsBox missing explicit empty state",
+      "evidence": {
+        "search_terms": ["No history"],
+        "results": "unverified",
+        "files_checked": ["src/components/SuggestionsBox.jsx"]
+      },
+      "required_changes": [
+        "Render explicit empty-state message before heuristic fallback"
+      ]
+    },
+    {
+      "id": "MP-3",
+      "title": "TeamMemoryView missing",
+      "evidence": {
+        "search_terms": ["TeamMemoryView"],
+        "results": 0,
+        "files_checked": ["src/pages", "src/App.jsx", "src/components/Layout.jsx"]
+      },
+      "required_changes": [
+        "Create TeamMemoryView page + add route + nav link"
+      ]
+    },
+    {
+      "id": "MP-4",
+      "title": "PostmortemDraftCompiler missing",
+      "evidence": {
+        "search_terms": ["postmortem"],
+        "results": "unverified",
+        "files_checked": ["src/lib", "src/pages/IncidentReport.jsx"]
+      },
+      "required_changes": [
+        "Create postmortem compiler module and IncidentReport integration"
+      ]
+    }
+  ]
+}
